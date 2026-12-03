@@ -1,0 +1,125 @@
+=== CourierPlanner | dataset=large | parcels=1000 | nodes=300 | edges=894 | capacity=100kg ===
+
+PHASE 2a - Top 10 parcels after merge sort (deadline, then priority):
+  P918  node=278 wt=7  kg deadline=2  h prio=3 value=76
+  P317  node=59  wt=8  kg deadline=2  h prio=3 value=76
+  P729  node=297 wt=9  kg deadline=2  h prio=3 value=76
+  P7    node=81  wt=10 kg deadline=2  h prio=3 value=76
+  P69   node=195 wt=10 kg deadline=2  h prio=3 value=76
+  P486  node=248 wt=10 kg deadline=2  h prio=3 value=76
+  P871  node=195 wt=11 kg deadline=2  h prio=3 value=76
+  P184  node=241 wt=2  kg deadline=2  h prio=2 value=66
+  P353  node=75  wt=2  kg deadline=2  h prio=2 value=66
+  P746  node=166 wt=4  kg deadline=2  h prio=2 value=66
+
+PHASE 2b - Knapsack over 25 most urgent parcels, capacity 100kg
+DP table (rows = parcels considered, cols = capacity 0..20)
+          0    1    2    3    4    5    6    7    8    9   10   11   12   13   14   15   16   17   18   19   20
+none      0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0
+P918      0    0    0    0    0    0    0   76   76   76   76   76   76   76   76   76   76   76   76   76   76
+P317      0    0    0    0    0    0    0   76   76   76   76   76   76   76   76  152  152  152  152  152  152
+P729      0    0    0    0    0    0    0   76   76   76   76   76   76   76   76  152  152  152  152  152  152
+P7        0    0    0    0    0    0    0   76   76   76   76   76   76   76   76  152  152  152  152  152  152
+P69       0    0    0    0    0    0    0   76   76   76   76   76   76   76   76  152  152  152  152  152  152
+P486      0    0    0    0    0    0    0   76   76   76   76   76   76   76   76  152  152  152  152  152  152
+P871      0    0    0    0    0    0    0   76   76   76   76   76   76   76   76  152  152  152  152  152  152
+P184      0    0   66   66   66   66   66   76   76  142  142  142  142  142  142  152  152  218  218  218  218
+P353      0    0   66   66  132  132  132  132  132  142  142  208  208  208  208  208  208  218  218  284  284
+P746      0    0   66   66  132  132  132  132  198  198  198  208  208  208  208  274  274  274  274  284  284
+P78       0    0   66   66  132  132  132  132  198  198  198  208  208  264  264  274  274  274  274  284  340
+P107      0    0   66   66  132  132  132  132  198  198  198  208  208  264  264  274  274  274  274  284  340
+P295      0    0   66   66  132  132  132  132  198  198  198  208  208  264  264  274  274  274  274  284  340
+P206      0   56   66  122  132  188  188  188  198  254  254  254  264  264  320  320  330  330  330  330  340
+P243      0   56   66  122  132  188  188  188  198  254  254  254  264  264  320  320  330  330  330  376  376
+P786      0   56   66  122  132  188  188  188  198  254  254  254  264  264  320  320  330  330  330  376  376
+P518      0   56   66  122  132  188  188  188  198  254  254  254  264  264  320  320  330  330  330  376  376
+P692      0   56   66  122  132  188  188  188  198  254  254  254  264  264  320  320  330  330  330  376  376
+P829      0   56   66  122  132  188  188  188  198  254  254  254  264  264  320  320  330  330  330  376  376
+P603      0   56   66  122  132  188  188  188  198  254  254  254  264  264  320  320  330  330  330  376  376
+P888      0   75  131  141  197  207  263  263  263  273  329  329  329  339  339  395  395  405  405  405  451
+P18       0   75  131  150  206  216  272  282  338  338  338  348  404  404  404  414  414  470  470  480  480
+P260      0   75  131  150  206  216  272  282  338  338  338  348  404  413  413  414  423  479  479  480  489
+P576      0   75  131  150  206  216  272  282  338  338  338  348  404  413  413  414  423  479  479  488  489
+P999      0   75  131  150  206  216  272  282  338  338  338  348  404  413  413  414  423  479  479  488  489
+
+Selected parcels (total value 1263, load 99/100kg):
+  P918  node=278 wt=7  kg deadline=2  h prio=3 value=76
+  P317  node=59  wt=8  kg deadline=2  h prio=3 value=76
+  P729  node=297 wt=9  kg deadline=2  h prio=3 value=76
+  P7    node=81  wt=10 kg deadline=2  h prio=3 value=76
+  P69   node=195 wt=10 kg deadline=2  h prio=3 value=76
+  P486  node=248 wt=10 kg deadline=2  h prio=3 value=76
+  P184  node=241 wt=2  kg deadline=2  h prio=2 value=66
+  P353  node=75  wt=2  kg deadline=2  h prio=2 value=66
+  P746  node=166 wt=4  kg deadline=2  h prio=2 value=66
+  P78   node=249 wt=5  kg deadline=2  h prio=2 value=66
+  P206  node=152 wt=1  kg deadline=2  h prio=1 value=56
+  P243  node=238 wt=5  kg deadline=2  h prio=1 value=56
+  P786  node=37  wt=5  kg deadline=2  h prio=1 value=56
+  P888  node=125 wt=1  kg deadline=3  h prio=3 value=75
+  P18   node=198 wt=2  kg deadline=3  h prio=3 value=75
+  P260  node=291 wt=5  kg deadline=3  h prio=3 value=75
+  P576  node=139 wt=6  kg deadline=3  h prio=3 value=75
+  P999  node=53  wt=7  kg deadline=3  h prio=3 value=75
+Left for next trip: [871, 107, 295, 518, 692, 829, 603]
+
+PHASE 3a - Dijkstra shortest paths from depot (node 0) to each stop:
+  depot -> 37    26 km   path: 0 -> 48 -> 67 -> 206 -> 26 -> 96 -> 290 -> 151 -> 13 -> 37
+  depot -> 53    28 km   path: 0 -> 48 -> 67 -> 46 -> 53
+  depot -> 59    16 km   path: 0 -> 19 -> 59
+  depot -> 75    23 km   path: 0 -> 1 -> 193 -> 75
+  depot -> 81    29 km   path: 0 -> 19 -> 59 -> 81
+  depot -> 125   13 km   path: 0 -> 48 -> 67 -> 206 -> 299 -> 125
+  depot -> 139   10 km   path: 0 -> 91 -> 139
+  depot -> 152   27 km   path: 0 -> 48 -> 67 -> 206 -> 26 -> 96 -> 290 -> 100 -> 5 -> 152
+  depot -> 166   24 km   path: 0 -> 91 -> 166
+  depot -> 195   27 km   path: 0 -> 91 -> 139 -> 207 -> 105 -> 71 -> 197 -> 195
+  depot -> 198   23 km   path: 0 -> 48 -> 67 -> 206 -> 26 -> 28 -> 281 -> 198
+  depot -> 238   24 km   path: 0 -> 91 -> 16 -> 80 -> 60 -> 211 -> 238
+  depot -> 241   20 km   path: 0 -> 91 -> 139 -> 207 -> 159 -> 217 -> 241
+  depot -> 248   29 km   path: 0 -> 48 -> 173 -> 235 -> 248
+  depot -> 249   30 km   path: 0 -> 48 -> 67 -> 42 -> 49 -> 68 -> 249
+  depot -> 278   24 km   path: 0 -> 48 -> 67 -> 42 -> 49 -> 278
+  depot -> 291   28 km   path: 0 -> 91 -> 16 -> 80 -> 60 -> 211 -> 246 -> 291
+  depot -> 297   29 km   path: 0 -> 48 -> 173 -> 161 -> 176 -> 221 -> 189 -> 297
+
+PHASE 3b - Nearest-neighbour delivery route
+  Stop order : 0 -> 139 -> 241 -> 125 -> 59 -> 166 -> 238 -> 291 -> 37 -> 53 -> 75 -> 248 -> 195 -> 81 -> 198 -> 152 -> 297 -> 278 -> 249 -> 0
+  Full path  : 0 -> 91 -> 139 -> 207 -> 159 -> 217 -> 241 -> 217 -> 120 -> 125 -> 180 -> 19 -> 59 -> 19 -> 27 -> 166 -> 255 -> 263 -> 238 -> 211 -> 246 -> 291 -> 246 -> 211 -> 238 -> 250 -> 122 -> 37 -> 122 -> 279 -> 53 -> 46 -> 104 -> 75 -> 193 -> 1 -> 255 -> 133 -> 248 -> 133 -> 255 -> 263 -> 238 -> 250 -> 228 -> 195 -> 197 -> 81 -> 82 -> 165 -> 198 -> 281 -> 28 -> 26 -> 96 -> 290 -> 100 -> 5 -> 152 -> 98 -> 25 -> 297 -> 25 -> 201 -> 49 -> 278 -> 49 -> 68 -> 249 -> 68 -> 49 -> 42 -> 67 -> 48 -> 0
+  Total route length: 344 km
+  Parcels per stop: 139:[P576], 241:[P184], 125:[P888], 59:[P317], 166:[P746], 238:[P243], 291:[P260], 37:[P786], 53:[P999], 75:[P353], 248:[P486], 195:[P69], 81:[P7], 198:[P18], 152:[P206], 297:[P729], 278:[P918], 249:[P78]
+
+STEP TIMINGS (ms): merge sort=1.766, knapsack DP=0.608, dijkstra (1 source)=0.287, NN-TSP route=4.851
+
+PHASE 4 - Running benchmarks (this takes ~20-60 s)...
+RUNTIME SUMMARY (ms, best of repeats)
+
+     n      merge   insertion   sorted()
+   100       0.12        0.29       0.01
+   200       0.28        1.10       0.03
+   400       0.62        4.38       0.06
+   800       1.34       19.97       0.15
+  1600       2.89       79.67       0.35
+
+Knapsack DP
+    10       0.21
+    20       0.41
+    40       0.84
+    80       1.63
+   160       3.32
+
+Dijkstra
+    50       0.03
+   100       0.07
+   200       0.14
+   400       0.33
+   800       0.77
+
+NN-TSP
+     5       1.48
+    10       2.73
+    20       5.15
+    40      10.15
+    80      20.66
+
+Chart saved to /home/claude/courier/outputs/runtime_chart.png

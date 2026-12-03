@@ -1,0 +1,60 @@
+=== CourierPlanner | dataset=small | parcels=20 | nodes=12 | edges=20 | capacity=50kg ===
+
+PHASE 2a - Top 10 parcels after merge sort (deadline, then priority):
+  P3    node=11  wt=10 kg deadline=6  h prio=3 value=72
+  P9    node=1   wt=11 kg deadline=6  h prio=1 value=52
+  P14   node=2   wt=1  kg deadline=10 h prio=2 value=58
+  P13   node=10  wt=8  kg deadline=10 h prio=2 value=58
+  P7    node=7   wt=11 kg deadline=11 h prio=1 value=47
+  P5    node=9   wt=4  kg deadline=14 h prio=3 value=64
+  P20   node=1   wt=14 kg deadline=19 h prio=3 value=59
+  P16   node=11  wt=14 kg deadline=21 h prio=2 value=47
+  P10   node=10  wt=1  kg deadline=21 h prio=1 value=37
+  P19   node=10  wt=4  kg deadline=23 h prio=3 value=55
+
+PHASE 2b - Knapsack over 15 most urgent parcels, capacity 50kg
+DP table (rows = parcels considered, cols = capacity 0..20)
+          0    1    2    3    4    5    6    7    8    9   10   11   12   13   14   15   16   17   18   19   20
+none      0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0
+P3        0    0    0    0    0    0    0    0    0    0   72   72   72   72   72   72   72   72   72   72   72
+P9        0    0    0    0    0    0    0    0    0    0   72   72   72   72   72   72   72   72   72   72   72
+P14       0   58   58   58   58   58   58   58   58   58   72  130  130  130  130  130  130  130  130  130  130
+P13       0   58   58   58   58   58   58   58   58  116  116  130  130  130  130  130  130  130  130  188  188
+P7        0   58   58   58   58   58   58   58   58  116  116  130  130  130  130  130  130  130  130  188  188
+P5        0   58   58   58   64  122  122  122  122  122  122  130  130  180  180  194  194  194  194  194  194
+P20       0   58   58   58   64  122  122  122  122  122  122  130  130  180  180  194  194  194  194  194  194
+P16       0   58   58   58   64  122  122  122  122  122  122  130  130  180  180  194  194  194  194  194  194
+P10       0   58   95   95   95  122  159  159  159  159  159  159  167  180  217  217  231  231  231  231  231
+P19       0   58   95   95   95  122  159  159  159  177  214  214  214  214  217  217  231  235  272  272  286
+P17       0   58   95   95   95  122  159  159  159  177  214  214  214  214  217  217  231  235  272  272  286
+P12       0   58   95   95   95  122  159  159  159  177  214  214  214  214  217  217  231  235  272  272  286
+P4        0   58   95   95   95  122  159  159  159  177  214  214  214  214  217  217  231  235  272  272  286
+P8        0   58   95   95   95  128  159  159  159  192  214  214  214  247  247  247  247  250  272  272  286
+P1        0   58   95   95   95  128  159  159  159  192  214  214  214  247  247  247  247  250  272  272  286
+
+Selected parcels (total value 443, load 50/50kg):
+  P3    node=11  wt=10 kg deadline=6  h prio=3 value=72
+  P9    node=1   wt=11 kg deadline=6  h prio=1 value=52
+  P14   node=2   wt=1  kg deadline=10 h prio=2 value=58
+  P13   node=10  wt=8  kg deadline=10 h prio=2 value=58
+  P7    node=7   wt=11 kg deadline=11 h prio=1 value=47
+  P5    node=9   wt=4  kg deadline=14 h prio=3 value=64
+  P10   node=10  wt=1  kg deadline=21 h prio=1 value=37
+  P19   node=10  wt=4  kg deadline=23 h prio=3 value=55
+Left for next trip: [20, 16, 17, 12, 4, 8, 1]
+
+PHASE 3a - Dijkstra shortest paths from depot (node 0) to each stop:
+  depot -> 1     19 km   path: 0 -> 1
+  depot -> 2     12 km   path: 0 -> 2
+  depot -> 7     23 km   path: 0 -> 9 -> 7
+  depot -> 9     10 km   path: 0 -> 9
+  depot -> 10    25 km   path: 0 -> 1 -> 10
+  depot -> 11    25 km   path: 0 -> 9 -> 11
+
+PHASE 3b - Nearest-neighbour delivery route
+  Stop order : 0 -> 9 -> 7 -> 1 -> 10 -> 11 -> 2 -> 0
+  Full path  : 0 -> 9 -> 7 -> 1 -> 10 -> 6 -> 11 -> 3 -> 2 -> 0
+  Total route length: 87 km
+  Parcels per stop: 9:[P5], 7:[P7], 1:[P9], 10:[P13,P10,P19], 11:[P3], 2:[P14]
+
+STEP TIMINGS (ms): merge sort=0.028, knapsack DP=0.153, dijkstra (1 source)=0.019, NN-TSP route=0.089
